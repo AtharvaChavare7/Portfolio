@@ -22,6 +22,9 @@
     constraints: "Constraints",
     solution: "Solution",
     design: "Design",
+    opportunity: "Opportunity",
+    "design-tenets": "Design tenets",
+    "solution-breakdown": "Solution breakdown",
   };
 
   const starts = [...deck.querySelectorAll("[data-section-start]")];
@@ -269,6 +272,15 @@
   // Luminance of what's behind the nav, row by row, so a slide that is half white
   // and half blue gets dark ink on the white part and light ink on the blue part.
   const ROWS = 40;
+  function surfaceIsDark(el) {
+    for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+      const m = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+      if (m && (m.length < 4 || Number(m[3]) > 0.5)) {
+        return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 < 0.6;
+      }
+    }
+    return false;
+  }
   function sampleRows(top, h, left, w) {
     const out = new Array(ROWS).fill(false);
     const slides = deck.querySelectorAll(".case-study-deck__slide");
@@ -278,8 +290,11 @@
       const r0 = Math.max(0, Math.floor(((sr.top - top) / h) * ROWS));
       const r1 = Math.min(ROWS, Math.ceil(((sr.bottom - top) / h) * ROWS));
       let lums = null;
+      let fallback = slide.dataset.navSurface === "dark";
       const img = slide.querySelector(".case-study-deck__background") || slide.querySelector("img");
       if (img && img.complete && img.naturalWidth) {
+        // Wherever the image doesn't cover the nav, the slide's own background shows.
+        fallback = surfaceIsDark(slide);
         try {
           const r = img.getBoundingClientRect();
           const sx = ((left - r.left) / r.width) * img.naturalWidth;
@@ -305,10 +320,9 @@
           lums = null; // fall back to the slide's own hint
         }
       }
-      const hint = slide.dataset.navSurface === "dark";
       for (let row = r0; row < r1; row += 1) {
         const l = lums ? lums[row] : null;
-        out[row] = l === null ? hint : l < 0.6;
+        out[row] = l === null ? fallback : l < 0.6;
       }
     }
     return out;
