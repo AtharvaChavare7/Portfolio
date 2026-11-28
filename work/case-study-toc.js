@@ -158,6 +158,14 @@
     track: [[217, 217, 217, 1], [255, 255, 255, 0.36]],
     accent: [[47, 116, 245, 1], [255, 255, 255, 1]],
   };
+  // A case study can set its own accent: <main class="case-study-page" data-toc-accent="#38cb81">.
+  const pageAccent = (deck.closest(".case-study-page")?.dataset.tocAccent || "").trim();
+  const hex = /^#([0-9a-f]{6})$/i.exec(pageAccent);
+  if (hex) {
+    const v = parseInt(hex[1], 16);
+    INK.accent[0] = [(v >> 16) & 255, (v >> 8) & 255, v & 255, 1];
+    nav.style.setProperty("--toc-accent", pageAccent);
+  }
   let rowDark = []; // dark-behind flag per tone row, top to bottom of the svg
   function paintInk() {
     const rows = rowDark.length;
