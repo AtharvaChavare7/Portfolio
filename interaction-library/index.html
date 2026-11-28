@@ -647,24 +647,16 @@
       border-radius: 4.283px;
     }
 
-    /* The exported icon art is cropped out of a wider SVG; percentages keep the
-       crop identical at any icon size (launcher, sidebar, tab, flight). */
+    /* Each icon is its own square, high-resolution SVG (cropped from the wide
+       export by viewBox), so phones never upscale a small rasterised sheet. */
     .app-icon.exported > img {
       position: absolute;
-      left: -18.35%;
-      top: -18.35%;
-      display: block;
-      width: 738.55%;
-      height: 137.62%;
-      max-width: none;
-    }
-
-    /* The Font Pairing icon is its own square export, not a crop of the wide sheet. */
-    .app-icon.exported > img[src$="app-fontpair.svg"] {
       left: 0;
       top: 0;
+      display: block;
       width: 100%;
       height: 100%;
+      max-width: none;
     }
 
     .app-icon.blue {
@@ -1371,11 +1363,11 @@
     <section class="launcher" id="project-launcher" aria-label="Project launcher">
       <div class="launcher-grid">
         <button class="launcher-app" type="button" data-project="interactions">
-          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-blue.svg" alt=""></span>
+          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-blue-icon.svg" alt=""></span>
           <span class="launcher-app__name">Interaction Hub</span>
         </button>
         <button class="launcher-app" type="button" data-project="dataviz">
-          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-black.svg" alt=""></span>
+          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-black-icon.svg" alt=""></span>
           <span class="launcher-app__name">DataViz Tool</span>
         </button>
         <button class="launcher-app" type="button" data-project="fonts">
@@ -1383,15 +1375,15 @@
           <span class="launcher-app__name">Font Pairing Tool</span>
         </button>
         <button class="launcher-app" type="button" data-project="resume">
-          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-document.svg" alt=""></span>
+          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-document-icon.svg" alt=""></span>
           <span class="launcher-app__name">Resume Editor</span>
         </button>
         <button class="launcher-app" type="button" data-project="shape">
-          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-purple.svg" alt=""></span>
+          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-purple-icon.svg" alt=""></span>
           <span class="launcher-app__name">3d Shape Generator</span>
         </button>
         <button class="launcher-app" type="button" data-project="racket">
-          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-orange.svg" alt=""></span>
+          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-orange-icon.svg" alt=""></span>
           <span class="launcher-app__name">Racket Finder</span>
         </button>
       </div>
@@ -1412,31 +1404,31 @@
           <div class="project-list is-open" id="project-list">
             <button class="project" type="button" data-project="interactions">
               <span class="project-main">
-                <span class="app-icon exported"><img src="../assets/interaction-library/app-blue.svg" alt=""></span>
+                <span class="app-icon exported"><img src="../assets/interaction-library/app-blue-icon.svg" alt=""></span>
                 <span>InteractionsLibrary.tsx</span>
               </span>
             </button>
             <button class="project" type="button" data-project="dataviz">
               <span class="project-main">
-                <span class="app-icon exported"><img src="../assets/interaction-library/app-black.svg" alt=""></span>
+                <span class="app-icon exported"><img src="../assets/interaction-library/app-black-icon.svg" alt=""></span>
                 <span>DataVizTool.tsx</span>
               </span>
             </button>
             <button class="project" type="button" data-project="resume">
               <span class="project-main">
-                <span class="app-icon exported"><img src="../assets/interaction-library/app-document.svg" alt=""></span>
+                <span class="app-icon exported"><img src="../assets/interaction-library/app-document-icon.svg" alt=""></span>
                 <span>ResumeEditor.tsx</span>
               </span>
             </button>
             <button class="project" type="button" data-project="racket">
               <span class="project-main">
-                <span class="app-icon exported"><img src="../assets/interaction-library/app-orange.svg" alt=""></span>
+                <span class="app-icon exported"><img src="../assets/interaction-library/app-orange-icon.svg" alt=""></span>
                 <span>RacketFinder.tsx</span>
               </span>
             </button>
             <button class="project" type="button" data-project="shape">
               <span class="project-main">
-                <span class="app-icon exported"><img src="../assets/interaction-library/app-purple.svg" alt=""></span>
+                <span class="app-icon exported"><img src="../assets/interaction-library/app-purple-icon.svg" alt=""></span>
                 <span>3dShapeGenerator.tsx</span>
               </span>
             </button>
@@ -1607,12 +1599,12 @@
 
   <script>
     const projects = [
-      { id: "interactions", name: "Interaction Hub", filename: "InteractionsLibrary.tsx", slug: "/interactions-library", icon: "../assets/interaction-library/app-blue.svg", liveUrl: "https://interaction-eta.vercel.app/" },
-      { id: "dataviz", name: "DataViz Tool", filename: "DataVizTool.tsx", slug: "/dataviz-tool", icon: "../assets/interaction-library/app-black.svg", liveUrl: "https://tallydataviz.vercel.app/" },
+      { id: "interactions", name: "Interaction Hub", filename: "InteractionsLibrary.tsx", slug: "/interactions-library", icon: "../assets/interaction-library/app-blue-icon.svg", liveUrl: "https://interaction-eta.vercel.app/" },
+      { id: "dataviz", name: "DataViz Tool", filename: "DataVizTool.tsx", slug: "/dataviz-tool", icon: "../assets/interaction-library/app-black-icon.svg", liveUrl: "https://tallydataviz.vercel.app/" },
       { id: "fonts", name: "Font Pairing Tool", filename: "FontPairing.tsx", slug: "/font-pairing-tool", icon: "../assets/interaction-library/app-fontpair.svg", liveUrl: "https://font-pairing-ryru.vercel.app/" },
-      { id: "resume", name: "Resume Editor", filename: "ResumeEditor.tsx", slug: "/resume-editor", icon: "../assets/interaction-library/app-document.svg", liveUrl: "https://resumeoptimizer12.figma.site" },
-      { id: "shape", name: "3d Shape Generator", filename: "3dShapeGenerator.tsx", slug: "/3d-shape-generator", icon: "../assets/interaction-library/app-purple.svg", liveUrl: "https://false-ajar-78657721.figma.site" },
-      { id: "racket", name: "Racket Finder", filename: "RacketFinder.tsx", slug: "/racket-finder", icon: "../assets/interaction-library/app-orange.svg", liveUrl: "https://brook-door-80592568.figma.site" },
+      { id: "resume", name: "Resume Editor", filename: "ResumeEditor.tsx", slug: "/resume-editor", icon: "../assets/interaction-library/app-document-icon.svg", liveUrl: "https://resumeoptimizer12.figma.site" },
+      { id: "shape", name: "3d Shape Generator", filename: "3dShapeGenerator.tsx", slug: "/3d-shape-generator", icon: "../assets/interaction-library/app-purple-icon.svg", liveUrl: "https://false-ajar-78657721.figma.site" },
+      { id: "racket", name: "Racket Finder", filename: "RacketFinder.tsx", slug: "/racket-finder", icon: "../assets/interaction-library/app-orange-icon.svg", liveUrl: "https://brook-door-80592568.figma.site" },
     ];
 
     const launcher = document.querySelector("#project-launcher");
