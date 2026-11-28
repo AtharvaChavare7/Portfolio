@@ -659,6 +659,14 @@
       max-width: none;
     }
 
+    /* The Font Pairing icon is its own square export, not a crop of the wide sheet. */
+    .app-icon.exported > img[src$="app-fontpair.svg"] {
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
     .app-icon.blue {
       background: linear-gradient(140deg, #306cff 6%, #2f56b4 92%);
       box-shadow: inset 0 -0.5px 1px rgba(255,255,255,.3);
@@ -1370,9 +1378,9 @@
           <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-black.svg" alt=""></span>
           <span class="launcher-app__name">DataViz Tool</span>
         </button>
-        <button class="launcher-app" type="button" data-project="notes">
-          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-pink.svg" alt=""></span>
-          <span class="launcher-app__name">NoteTaking Tool</span>
+        <button class="launcher-app" type="button" data-project="fonts">
+          <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-fontpair.svg" alt=""></span>
+          <span class="launcher-app__name">Font Pairing Tool</span>
         </button>
         <button class="launcher-app" type="button" data-project="resume">
           <span class="launcher-app__icon app-icon exported"><img src="../assets/interaction-library/app-document.svg" alt=""></span>
@@ -1432,10 +1440,10 @@
                 <span>3dShapeGenerator.tsx</span>
               </span>
             </button>
-            <button class="project" type="button" data-project="notes">
+            <button class="project" type="button" data-project="fonts">
               <span class="project-main">
-                <span class="app-icon exported"><img src="../assets/interaction-library/app-pink.svg" alt=""></span>
-                <span>NoteTaking.tsx</span>
+                <span class="app-icon exported"><img src="../assets/interaction-library/app-fontpair.svg" alt=""></span>
+                <span>FontPairing.tsx</span>
               </span>
             </button>
           </div>
@@ -1601,7 +1609,7 @@
     const projects = [
       { id: "interactions", name: "Interaction Hub", filename: "InteractionsLibrary.tsx", slug: "/interactions-library", icon: "../assets/interaction-library/app-blue.svg", liveUrl: "https://interaction-eta.vercel.app/" },
       { id: "dataviz", name: "DataViz Tool", filename: "DataVizTool.tsx", slug: "/dataviz-tool", icon: "../assets/interaction-library/app-black.svg", liveUrl: "https://tallydataviz.vercel.app/" },
-      { id: "notes", name: "NoteTaking Tool", filename: "NoteTaking.tsx", slug: "/notetaking-tool", icon: "../assets/interaction-library/app-pink.svg", liveUrl: "https://seam-learn-15421336.figma.site" },
+      { id: "fonts", name: "Font Pairing Tool", filename: "FontPairing.tsx", slug: "/font-pairing-tool", icon: "../assets/interaction-library/app-fontpair.svg", liveUrl: "https://font-pairing-ryru.vercel.app/" },
       { id: "resume", name: "Resume Editor", filename: "ResumeEditor.tsx", slug: "/resume-editor", icon: "../assets/interaction-library/app-document.svg", liveUrl: "https://resumeoptimizer12.figma.site" },
       { id: "shape", name: "3d Shape Generator", filename: "3dShapeGenerator.tsx", slug: "/3d-shape-generator", icon: "../assets/interaction-library/app-purple.svg", liveUrl: "https://false-ajar-78657721.figma.site" },
       { id: "racket", name: "Racket Finder", filename: "RacketFinder.tsx", slug: "/racket-finder", icon: "../assets/interaction-library/app-orange.svg", liveUrl: "https://brook-door-80592568.figma.site" },
