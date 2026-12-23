@@ -23,6 +23,17 @@
   <link rel="stylesheet" href="../../site-nav.css">
   <link rel="stylesheet" href="../case-study.css?v=6">
   <link rel="stylesheet" href="../case-study-mobile.css?v=2">
+  <link rel="stylesheet" href="../case-study-next.css">
+  <script>
+    // Arriving from another case study's slingshot: show the cover it opened on straight away.
+    try {
+      if (sessionStorage.getItem("case-study-next:arrive") === "spendtrack-ai" && innerWidth > 720) {
+        document.documentElement.classList.add("is-arriving");
+        document.documentElement.style.setProperty("--arrive-bg", "#101010");
+        document.documentElement.style.setProperty("--arrive-cover", `url(${new URL("../../assets/case-study-next/spendtrack-cover.webp", location.href)})`);
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Inter:wght@500&family=Montserrat:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mobile.css">
@@ -239,5 +250,6 @@
   <script src="../../site-nav.js"></script>
   <script src="../case-study.js"></script>
   <script src="../case-study-toc.js?v=9"></script>
+  <script src="../case-study-next.js"></script>
 </body>
 </html>
