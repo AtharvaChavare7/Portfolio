@@ -23,6 +23,17 @@
   <link rel="stylesheet" href="../../site-nav.css">
   <link rel="stylesheet" href="../case-study.css?v=6">
   <link rel="stylesheet" href="../case-study-mobile.css?v=2">
+  <link rel="stylesheet" href="../case-study-next.css">
+  <script>
+    // Arriving from another case study's slingshot: show the cover it opened on straight away.
+    try {
+      if (sessionStorage.getItem("case-study-next:arrive") === "hotel-cross-sell" && innerWidth > 720) {
+        document.documentElement.classList.add("is-arriving");
+        document.documentElement.style.setProperty("--arrive-bg", "#ffffff");
+        document.documentElement.style.setProperty("--arrive-cover", `url(${new URL("../../assets/case-study-next/hotel-cover.webp", location.href)})`);
+      }
+    } catch {}
+  </script>
 </head>
 <body>
   <header class="site-nav" data-state="closed" aria-label="Site navigation">
@@ -337,5 +348,6 @@
   <script src="../../site-nav.js"></script>
   <script src="../case-study.js?v=2"></script>
   <script src="../case-study-toc.js?v=9"></script>
+  <script src="../case-study-next.js"></script>
 </body>
 </html>

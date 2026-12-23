@@ -1,0 +1,258 @@
+/* The end of every case study: a slingshot that fires you into the next one.
+   Behaviour lives in case-study-next.js. Cards follow the Figma components on the
+   "Pull endings" page: 588 x 312 on wide screens, 168 x 252 on narrow ones.
+   --u is one Figma pixel at the card's current size. */
+
+.csn {
+  --csn-bg: #ffffff;
+  --csn-ink: #161616;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--csn-bg);
+  color: var(--csn-ink);
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.csn * {
+  box-sizing: border-box;
+}
+
+.csn__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.csn__svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Invisible, finger-sized handle that follows the ball. */
+.csn__grab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.csn__grab:active {
+  cursor: grabbing;
+}
+
+.csn__hint {
+  position: absolute;
+  right: 0;
+  bottom: clamp(18px, 3.2vh, 34px);
+  left: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-align: center;
+  opacity: 0.58;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+/* ---- cards ---- */
+
+.csn-card {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  color: var(--card-ink);
+  text-decoration: none;
+  border-radius: calc(var(--u) * 14);
+  box-shadow: var(--card-shadow, none);
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.csn-card.is-compact {
+  border-radius: calc(var(--u) * 16.85);
+}
+
+.csn-card:focus-visible {
+  outline: 2px solid #2f74f5;
+  outline-offset: 4px;
+}
+
+.csn-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.csn-art svg {
+  position: absolute;
+  top: calc(var(--u) * -18);
+  left: calc(var(--u) * 108);
+  width: calc(var(--u) * 430);
+  height: calc(var(--u) * 455.3);
+}
+
+.is-compact .csn-art svg {
+  top: calc(var(--u) * -11.7);
+  left: calc(var(--u) * 70);
+  width: calc(var(--u) * 278.6);
+  height: calc(var(--u) * 295);
+}
+
+/* SnakeSafe is white on wide screens, so it needs its hairline. */
+.csn-card--snakesafe:not(.is-compact)::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #f2f2f2;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.csn-words {
+  position: absolute;
+  inset: 0;
+  color: var(--card-ink);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.csn-words > * {
+  position: absolute;
+  left: calc(var(--u) * 28);
+  white-space: nowrap;
+}
+
+.csn-words b {
+  top: calc(var(--u) * 28);
+  font-size: calc(var(--u) * 31);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.csn-words span {
+  top: calc(var(--u) * 71);
+  font-size: calc(var(--u) * 16);
+  opacity: 0.8;
+}
+
+.csn-words i {
+  bottom: calc(var(--u) * 28);
+  font-size: calc(var(--u) * 15);
+  font-style: normal;
+  opacity: 0.66;
+}
+
+.is-compact .csn-words > * {
+  left: calc(var(--u) * 18);
+}
+
+.is-compact .csn-words b {
+  top: calc(var(--u) * 18);
+  font-size: calc(var(--u) * 20);
+}
+
+.is-compact .csn-words span {
+  top: calc(var(--u) * 47);
+  width: calc(var(--u) * 139);
+  font-size: calc(var(--u) * 12);
+  white-space: normal;
+}
+
+.is-compact .csn-words i {
+  display: none;
+}
+
+.csn-phone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  background: #0b0b0d;
+  will-change: transform;
+}
+
+.csn-phone i {
+  position: absolute;
+  display: block;
+  background-position: 50% 0;
+  background-size: 100% 100%;
+}
+
+/* ---- the chosen card, opening into the next page ---- */
+
+.csn-open {
+  position: fixed;
+  inset: 0;
+  z-index: 58; /* just under the site menu */
+  overflow: hidden;
+  font-family: "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.csn-open__box {
+  position: absolute;
+}
+
+.csn-open__cover {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: 50% 0;
+  background-size: 100% auto;
+  opacity: 0;
+}
+
+/* Holds the same picture on the page you land on until its own cover has loaded. */
+.csn-arrive {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  aspect-ratio: 1440 / 1300;
+  background-position: 50% 0;
+  background-size: 100% auto;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* The same picture from the very first paint, before the scripts have run.
+   Each page's <head> sets the class and --arrive-cover. */
+html.is-arriving .case-study-page .case-study-deck {
+  background: var(--arrive-bg) var(--arrive-cover) 50% 0 / 100% auto no-repeat;
+}
+
+html.is-arriving .case-study-page .case-study-deck__slide {
+  background: transparent;
+}
+
+.csn-arrive.is-done {
+  opacity: 0;
+}
+
+/* The section nav has done its job by the time you're here. */
+html.is-at-ending .cs-toc {
+  opacity: 0;
+  pointer-events: none;
+}

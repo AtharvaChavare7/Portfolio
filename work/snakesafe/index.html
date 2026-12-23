@@ -23,6 +23,17 @@
   <link rel="stylesheet" href="../../site-nav.css">
   <link rel="stylesheet" href="../case-study.css?v=6">
   <link rel="stylesheet" href="../case-study-mobile.css?v=2">
+  <link rel="stylesheet" href="../case-study-next.css">
+  <script>
+    // Arriving from another case study's slingshot: show the cover it opened on straight away.
+    try {
+      if (sessionStorage.getItem("case-study-next:arrive") === "snakesafe" && innerWidth > 720) {
+        document.documentElement.classList.add("is-arriving");
+        document.documentElement.style.setProperty("--arrive-bg", "#ffffff");
+        document.documentElement.style.setProperty("--arrive-cover", `url(${new URL("../../assets/case-study-next/snakesafe-cover.webp", location.href)})`);
+      }
+    } catch {}
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,0,1&family=Poppins:wght@600&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mobile.css">
 </head>
@@ -337,5 +348,6 @@
   <script src="../../site-nav.js"></script>
   <script src="../case-study.js"></script>
   <script src="../case-study-toc.js?v=9"></script>
+  <script src="../case-study-next.js"></script>
 </body>
 </html>
