@@ -8,7 +8,7 @@
   const fit = () => {
     const small = root.clientWidth < 900;
     root.classList.toggle('is-full', small && full);
-    deck.style.zoom = small && full ? 1 : root.clientWidth / 1920;
+    deck.style.zoom = (small && full ? 1920 : root.clientWidth) / 2122;
     button.textContent = full ? 'Fit to screen' : 'Full size';
   };
   const centre = () => { root.scrollLeft = (1920 - root.clientWidth) / 2; };

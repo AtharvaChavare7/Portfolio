@@ -53,9 +53,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #fff; -webkit-text-size-adjust: 100%; }
 body { overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-/* The deck is designed at 1920px wide. page.js zooms it to fit the window. */
-.deck { position: relative; width: 1920px; font-kerning: normal; }
-.slide { position: relative; width: 1920px; overflow: hidden; overflow: clip; }
+/* The design is 1920px wide plus 101px of extra margin each side (200px margins on a 1920 screen). page.js zooms it to fit. */
+.deck { position: relative; width: 2122px; font-kerning: normal; }
+.slide { position: relative; width: 2122px; background: #fff; overflow: hidden; overflow: clip; }
 /* phone: open at the full 1920px width and pan */
 html.is-full body { overflow-x: visible; width: 1920px; }
 .size-toggle { display: none; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #071932; color: #fff; font: 600 15px "Gilroy", sans-serif; box-shadow: 0 6px 20px rgb(7 25 50 / .3); }
@@ -103,7 +103,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #cover .col-3 { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 80px; }
 #cover .t-spotify-128 { font-family: "Spotify Mix"; font-size: 128px; font-weight: 700; line-height: 28px; letter-spacing: -1px; color: var(--c-257ef8); white-space: pre; }
 #cover .t-gilroy-43_67 { font-family: "Gilroy"; font-size: 43.67px; font-weight: 500; line-height: 53px; color: #252525; text-align: center; white-space: pre; }
-#cover .card-2 { background-image: linear-gradient(180deg, var(--c-538cfd) 4.599e-14%, #3a60fd 100%); overflow: hidden; display: flex; flex-direction: column; padding: 80px 120px 90px 120px; align-items: center; }
+#cover .card-2 { background-image: linear-gradient(180deg, var(--c-538cfd) 4.599e-14%, #3a60fd 100%); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 120px 90px 120px; align-items: center; }
 #cover .card-3 { border-radius: 21px; background-color: var(--white); box-shadow: 0 4px 0 0 #eaeaea; display: flex; flex-direction: column; padding: 16px 106px; justify-content: center; align-items: center; }
 #cover .row { display: flex; justify-content: space-between; align-items: center; }
 #cover .col-4 { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -113,7 +113,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 02 Problem and solution ===== */
 #problem { height: 1341px; }
-#problem > .slide__inner { background-color: var(--white); overflow: hidden; }
+#problem > .slide__inner { background-color: var(--white); overflow: visible clip; }
 #problem .col { display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
 #problem .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #problem .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -260,7 +260,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 /* ===== 03 Impact ===== */
 #impact { height: 1080px; }
 #impact > .slide__inner { background-color: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#impact .card { background-image: linear-gradient(180deg, var(--c-538cfd) 1.053e-14%, #3a60fd 100%); overflow: hidden; }
+#impact .card { background-image: linear-gradient(180deg, var(--c-538cfd) 1.053e-14%, #3a60fd 100%); overflow: visible clip; }
 #impact .col { display: flex; flex-direction: column; align-items: flex-start; }
 #impact .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #impact .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #ffffff80; }
@@ -331,7 +331,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #research .pill-3 { border-radius: 8px; background-image: linear-gradient(180deg, #fd6453 1.822e-14%, #fd3a3a 100%); display: flex; padding: 12px 20px 14px 20px; justify-content: center; align-items: center; }
 #research .pill-4 { background-color: var(--white); display: flex; padding: 8px 8px 19px 8px; justify-content: center; align-items: center; }
 #research .t-spotify-26 { font-family: "Spotify Mix"; font-size: 26px; font-weight: 700; line-height: 17px; letter-spacing: 0.1px; color: #466afd; white-space: pre; }
-#research .card-2 { background-image: linear-gradient(180deg, var(--c-538cfd) 3.146e-14%, #3a60fd 100%); overflow: hidden; }
+#research .card-2 { background-image: linear-gradient(180deg, var(--c-538cfd) 3.146e-14%, #3a60fd 100%); overflow: visible clip; }
 #research .col-3 { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 60px; }
 #research .row { display: flex; justify-content: space-between; align-items: center; }
 #research .card-3 { border-radius: 48px; background-color: #fbfdff; outline: 4px solid var(--c-ceddff); box-shadow: 0 12px 0 4px var(--c-ceddff); display: flex; flex-direction: column; padding: 40px 32px; align-items: flex-start; }
@@ -343,7 +343,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #research .t-spotify-36 { font-family: "Spotify Mix"; font-size: 36px; font-weight: 800; line-height: 33px; letter-spacing: 0.13px; color: var(--white); white-space: pre; }
 #research .stroke { position: absolute; inset: 0; border: 0 solid var(--white); border-radius: inherit; pointer-events: none; }
 #research .grain { background-image: var(--noise-3); background-size: 220px; }
-#research .card-4 { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 0 120px 800px 120px; align-items: center; gap: 22px; }
+#research .card-4 { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 0 120px 800px 120px; align-items: center; gap: 22px; }
 #research .col-5 { display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
 #research .col-6 { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 #research .row-2 { display: flex; align-items: center; gap: 20px; }
@@ -369,7 +369,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 05 Research: findings ===== */
 #findings { height: 1076px; }
-#findings > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 80px 0; justify-content: center; align-items: center; }
+#findings > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 0; justify-content: center; align-items: center; }
 #findings .col { display: flex; flex-direction: column; align-items: flex-start; gap: 44px; }
 #findings .row { display: flex; align-items: center; }
 #findings .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -393,7 +393,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 06 Research: takeaway band ===== */
 #goal { height: 475px; }
-#goal > .slide__inner { background-image: linear-gradient(180deg, var(--c-538cfd) 2.992e-14%, #3a60fd 100%); overflow: hidden; }
+#goal > .slide__inner { background-image: linear-gradient(180deg, var(--c-538cfd) 2.992e-14%, #3a60fd 100%); overflow: visible clip; }
 #goal .col { display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
 #goal .col-2 { display: flex; flex-direction: column; align-items: flex-start; }
 #goal .col-3 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -411,7 +411,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 07 Research: competitor study ===== */
 #competitors { height: 1226px; }
-#competitors > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 80px 0; justify-content: center; align-items: center; }
+#competitors > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 0; justify-content: center; align-items: center; }
 #competitors .col { display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
 #competitors .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #competitors .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -664,8 +664,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 08 Ideation: planning the approach ===== */
 #approach { height: 850px; }
-#approach > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#approach .refined-problem-how-might-we { background-color: var(--white); overflow: hidden; }
+#approach > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#approach .refined-problem-how-might-we { background-color: var(--white); overflow: visible clip; }
 #approach .col { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
 #approach .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #approach .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -701,8 +701,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 09 Ideation: high fidelity screens ===== */
 #explorations { height: 1313px; }
-#explorations > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#explorations .refined-problem-how-might-we { background-color: var(--white); overflow: hidden; display: flex; padding: 80px 120px; align-items: center; flex-wrap: wrap; gap: 0 -141px; }
+#explorations > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#explorations .refined-problem-how-might-we { background-color: var(--white); overflow: visible clip; display: flex; padding: 80px 120px; align-items: center; flex-wrap: wrap; gap: 0 -141px; }
 #explorations .col { display: flex; flex-direction: column; align-items: flex-start; gap: 45px; }
 #explorations .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #explorations .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -883,8 +883,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 10 Cross-sell intervention flow ===== */
 #flow { height: 729px; }
-#flow > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#flow .refined-problem-how-might-we { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 80px 120px; align-items: flex-start; }
+#flow > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#flow .refined-problem-how-might-we { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 120px; align-items: flex-start; }
 #flow .col { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 #flow .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #flow .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -1226,8 +1226,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 11 During flight booking ===== */
 #flight-booking { height: 908px; }
-#flight-booking > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#flight-booking .refined-problem-how-might-we { background-color: var(--white); overflow: hidden; }
+#flight-booking > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#flight-booking .refined-problem-how-might-we { background-color: var(--white); overflow: visible clip; }
 #flight-booking .col { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #flight-booking .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
 #flight-booking .t-spotify-40 { font-family: "Spotify Mix"; font-size: 40px; font-weight: 700; line-height: 28px; letter-spacing: -1px; color: var(--c-257ef8); white-space: pre; }
@@ -1245,8 +1245,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 12 Thank you screen ===== */
 #thank-you { height: 933px; }
-#thank-you > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#thank-you .card { background-color: var(--white); overflow: hidden; }
+#thank-you > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#thank-you .card { background-color: var(--white); overflow: visible clip; }
 #thank-you .col { display: flex; flex-direction: column; align-items: flex-start; gap: 105px; }
 #thank-you .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #thank-you .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -1275,9 +1275,10 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #thank-you .clock-2 { display: flex; justify-content: center; align-items: center; }
 #thank-you .t-inter-13_03 { font-family: "Inter"; font-size: 13.03px; font-weight: 600; line-height: 14px; letter-spacing: -0.38px; color: var(--black); text-align: center; white-space: pre; }
 #thank-you .col-6 { display: flex; flex-direction: column; align-items: center; gap: 9.19px; }
+#thank-you .card-5 { background-color: var(--white); overflow: hidden; }
 #thank-you .row-3 { overflow: hidden; display: flex; align-items: center; gap: 9.19px; }
 #thank-you .photo { border-radius: 7.53px; background-color: var(--white); background-image: url(img/photo-53.webp); background-position: center; background-size: cover; background-repeat: no-repeat; overflow: hidden; }
-#thank-you .card-5 { background-image: linear-gradient(180deg, #12121296 67.2%, #28282800 100%); overflow: hidden; }
+#thank-you .card-6 { background-image: linear-gradient(180deg, #12121296 67.2%, #28282800 100%); overflow: hidden; }
 #thank-you .col-7 { display: flex; flex-direction: column; align-items: center; gap: 3.7px; }
 #thank-you .t-lato-11_11 { font-family: "Lato"; font-size: 11.11px; font-weight: 600; line-height: 13px; letter-spacing: 0.75px; color: #ffffffd4; text-align: center; }
 #thank-you .t-lato-12_96 { font-family: "Lato"; font-size: 12.96px; font-weight: 600; line-height: 16px; color: #ffffffd4; text-align: center; }
@@ -1347,8 +1348,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 13 Bottom sheet ===== */
 #bottom-sheet { height: 982px; }
-#bottom-sheet > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#bottom-sheet .card { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 80px 120px; align-items: flex-start; }
+#bottom-sheet > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#bottom-sheet .card { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 120px; align-items: flex-start; }
 #bottom-sheet .col { display: flex; flex-direction: column; align-items: flex-start; }
 #bottom-sheet .col-2 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #bottom-sheet .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -1406,8 +1407,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 14 Homescreen ===== */
 #homescreen { height: 998px; }
-#homescreen > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#homescreen .card { background-color: var(--white); overflow: hidden; }
+#homescreen > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#homescreen .card { background-color: var(--white); overflow: visible clip; }
 #homescreen .shape { background-color: #257ef821; }
 #homescreen .col { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #homescreen .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
@@ -1415,13 +1416,14 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #homescreen .photo { border-radius: 69.03px; background-image: url(img/photo-55.webp); background-position: -0.01px -0.01px; background-size: 548.02px 780.92px; background-repeat: no-repeat; box-shadow: 0 21.57px 17.26px -17.26px #18141429, 0 10.79px 17.26px 0 #00000008; }
 #homescreen .shape-2 { background-color: var(--c-257ef8); mix-blend-mode: hue; }
 #homescreen .box-2 { overflow: hidden; }
+#homescreen .card-2 { background-color: var(--white); overflow: hidden; }
 #homescreen .home { border-radius: 26px; background-color: #f3f3f3; background-image: linear-gradient(var(--white), var(--white)); overflow: hidden; }
 #homescreen .row { display: flex; align-items: flex-start; gap: 4.33px; }
-#homescreen .card-2 { border-radius: 17.33px; background-color: var(--white); display: flex; align-items: flex-start; }
+#homescreen .card-3 { border-radius: 17.33px; background-color: var(--white); display: flex; align-items: flex-start; }
 #homescreen .flights { display: flex; padding: 8.67px 0 0 0; justify-content: center; align-items: flex-start; }
 #homescreen .col-2 { display: flex; flex-direction: column; align-items: center; gap: 2.17px; }
 #homescreen .t-lato-15_17 { font-family: "Lato"; font-size: 15.17px; font-weight: 900; line-height: 18.2px; color: var(--black); text-align: center; }
-#homescreen .card-3 { border-radius: 17.33px; background-color: var(--white); display: flex; justify-content: center; align-items: flex-start; }
+#homescreen .card-4 { border-radius: 17.33px; background-color: var(--white); display: flex; justify-content: center; align-items: flex-start; }
 #homescreen .hotels { display: flex; padding: 8.67px 0 0 0; align-items: flex-start; }
 #homescreen .hotels-2 { display: flex; flex-direction: column; align-items: center; gap: 1.08px; }
 #homescreen .train-bus { display: flex; justify-content: center; align-items: flex-start; }
@@ -1431,7 +1433,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #homescreen .status-bar { background-color: var(--white); overflow: hidden; }
 #homescreen .time { border-radius: 26px; }
 #homescreen .t-inter-16_25 { font-family: "Inter"; font-size: 16.25px; font-weight: 600; line-height: 22px; letter-spacing: -0.54px; color: var(--black); text-align: center; }
-#homescreen .card-4 { border-radius: 17.33px; background-color: var(--white); display: flex; flex-direction: column; padding: 13px 0; align-items: flex-start; gap: 13px; }
+#homescreen .card-5 { border-radius: 17.33px; background-color: var(--white); display: flex; flex-direction: column; padding: 13px 0; align-items: flex-start; gap: 13px; }
 #homescreen .col-5 { display: flex; flex-direction: column; align-items: center; }
 #homescreen .col-6 { overflow: hidden; display: flex; flex-direction: column; padding: 1.08px 0; align-items: center; gap: 2.17px; }
 #homescreen .t-lato-13 { font-family: "Lato"; font-size: 13px; font-weight: 400; line-height: 16px; color: var(--black); text-align: center; }
@@ -1506,7 +1508,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 #homescreen .mycash { display: flex; align-items: center; }
 #homescreen .t-lato-15_17-11 { font-family: "Lato"; font-size: 15.17px; font-weight: 700; line-height: 18px; color: var(--black); text-align: center; white-space: pre; }
 #homescreen .mybiz { display: flex; align-items: center; gap: 2.17px; }
-#homescreen .card-5 { border-radius: 21px; background-image: linear-gradient(180deg, var(--white) 1.615e-14%, var(--c-e9f2fe) 100%); display: flex; flex-direction: column; padding: 16px 28px; align-items: center; gap: 12px; }
+#homescreen .card-6 { border-radius: 21px; background-image: linear-gradient(180deg, var(--white) 1.615e-14%, var(--c-e9f2fe) 100%); display: flex; flex-direction: column; padding: 16px 28px; align-items: center; gap: 12px; }
 #homescreen .col-10 { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 #homescreen .t-lato-16 { font-family: "Lato"; font-size: 16px; font-weight: 700; line-height: 17px; letter-spacing: -0.5px; color: #008ff8; }
 #homescreen .row-6 { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -1549,8 +1551,8 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 15 Other touchpoints ===== */
 #touchpoints { height: 1215px; }
-#touchpoints > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-#touchpoints .card { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 80px 120px; align-items: flex-start; }
+#touchpoints > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+#touchpoints .card { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 120px; align-items: flex-start; }
 #touchpoints .col { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 #touchpoints .t-spotify-20 { font-family: "Spotify Mix"; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 4px; color: #257ef880; }
 #touchpoints .t-spotify-40 { font-family: "Spotify Mix"; font-size: 40px; font-weight: 700; line-height: 28px; letter-spacing: -1px; color: var(--c-257ef8); white-space: pre; }
@@ -1740,7 +1742,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 16 Learnings ===== */
 #learnings { height: 727px; }
-#learnings > .slide__inner { background-color: var(--white); overflow: hidden; display: flex; flex-direction: column; padding: 80px 0; justify-content: center; align-items: center; }
+#learnings > .slide__inner { background-color: var(--white); overflow: visible clip; display: flex; flex-direction: column; padding: 80px 0; justify-content: center; align-items: center; }
 #learnings .col { display: flex; flex-direction: column; align-items: flex-start; gap: 57px; }
 #learnings .col-2 { display: flex; flex-direction: column; align-items: flex-start; }
 #learnings .t-spotify-40 { font-family: "Spotify Mix"; font-size: 40px; font-weight: 700; line-height: 28px; letter-spacing: -1px; color: var(--c-257ef8); white-space: pre; }
@@ -1753,7 +1755,7 @@ html.is-full body { overflow-x: visible; width: 1920px; }
 
 /* ===== 17 More screens ===== */
 #gallery { height: 1150px; }
-#gallery > .slide__inner { background-color: var(--white); overflow: hidden; }
+#gallery > .slide__inner { background-color: var(--white); overflow: visible clip; }
 #gallery .box { border-radius: 10.84px; outline: 1px solid #ededed; overflow: hidden; }
 #gallery .card { border-radius: 11.19px; background-color: #a0dbfe; box-shadow: 0 1.05px 2.1px 0 #0000001a, 0 4.2px 4.2px 0 #00000017, 0 9.44px 5.6px 0 #0000000d, 0 16.44px 6.64px 0 #00000003, 0 25.88px 7.34px 0 #00000000; overflow: hidden; }
 #gallery .circle { border-radius: 50%; background-color: #d9d9d940; }
