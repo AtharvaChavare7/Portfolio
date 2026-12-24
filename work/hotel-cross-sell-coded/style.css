@@ -56,6 +56,15 @@ body { overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-sm
 /* The deck is designed at 1920px wide. page.js zooms it to fit the window. */
 .deck { position: relative; width: 1920px; font-kerning: normal; }
 .slide { position: relative; width: 1920px; overflow: hidden; }
+/* phone: open at the full 1920px width and pan */
+html.is-full body { overflow-x: visible; width: 1920px; }
+.size-toggle { display: none; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #071932; color: #fff; font: 600 15px "Gilroy", sans-serif; box-shadow: 0 6px 20px rgb(7 25 50 / .3); }
+@media (max-width: 899px) {
+  .size-toggle { display: block; }
+  .popup { padding: 16px !important; overflow: auto; }
+  .popup__panel--screener { width: 960px !important; max-height: none !important; }
+  .popup__panel--discussion { height: calc(100vh - 32px) !important; max-height: none !important; }
+}
 .slide__inner { position: absolute; }
 .slide div, .slide p, .slide .icon { position: relative; flex: none; }
 .slide .abs { position: absolute; }

@@ -1,7 +1,26 @@
 (() => {
   const deck = document.querySelector('.deck');
-  const fit = () => { deck.style.zoom = document.documentElement.clientWidth / 1920; };
+  // Laptop: the 1920px deck scales to the window. Phone: it opens at the full 1920px and you pan around;
+  // the corner button switches between full size and the whole width.
+  const root = document.documentElement;
+  const button = document.querySelector('.size-toggle');
+  let full = true;
+  const fit = () => {
+    const small = root.clientWidth < 900;
+    root.classList.toggle('is-full', small && full);
+    deck.style.zoom = small && full ? 1 : root.clientWidth / 1920;
+    button.textContent = full ? 'Fit to screen' : 'Full size';
+  };
+  const centre = () => { root.scrollLeft = (1920 - root.clientWidth) / 2; };
+  button.addEventListener('click', () => {
+    const at = root.scrollTop / root.scrollHeight;
+    full = !full;
+    fit();
+    root.scrollTop = at * root.scrollHeight;
+    if (full) centre();
+  });
   fit();
+  if (root.classList.contains('is-full')) centre();
   addEventListener('resize', fit);
 
   document.querySelectorAll('[data-compare]').forEach((box) => {
